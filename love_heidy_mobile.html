@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>love_heidy.html</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #0d1117;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  color: #c9d1d9;
+}
+
+.editor {
+  width: 92%;
+  max-width: 420px;
+  background: #161b22;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.8);
+  overflow: hidden;
+}
+
+.header {
+  background: #21262d;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.filename {
+  margin-left: 10px;
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.content {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  min-height: 260px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: #c9d1d9;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,50%,100% {opacity:1;}
+  25%,75% {opacity:0;}
+}
+
+.comment { color: #8b949e; }
+.keyword { color: #ff7b72; }
+.string { color: #a5d6ff; }
+</style>
+</head>
+<body>
+
+<div class="editor">
+  <div class="header">
+    <div class="dot red"></div>
+    <div class="dot yellow"></div>
+    <div class="dot green"></div>
+    <div class="filename">love_heidy.html</div>
+  </div>
+  <div class="content" id="code"></div>
+</div>
+
+<script>
+const lines = [
+  '<span class="comment">// Heidy, esto no es solo código</span>',
+  '<span class="comment">// es mi forma de decirte lo mucho que significas para mí</span>',
+  '',
+  '<span class="keyword">const</span> personaEspecial = <span class="string">"Heidy"</span>;',
+  '',
+  '<span class="keyword">function</span> sentir() {',
+  '  <span class="keyword">return</span> <span class="string">"Pensarte hace que todo valga la pena."</span>;',
+  '}',
+  '',
+  '<span class="keyword">if</span> (personaEspecial === <span class="string">"Heidy"</span>) {',
+  '  console.log(<span class="string">"Gracias por existir y llegar a mi vida."</span>);',
+  '  console.log(<span class="string">"Te amo, hoy y siempre."</span>);',
+  '}'
+];
+
+let line = 0;
+let char = 0;
+const speed = 28;
+const code = document.getElementById("code");
+
+function type() {
+  if (line < lines.length) {
+    if (char < lines[line].length) {
+      code.innerHTML += lines[line].charAt(char);
+      char++;
+      setTimeout(type, speed);
+    } else {
+      code.innerHTML += '<br>';
+      line++;
+      char = 0;
+      setTimeout(type, speed * 6);
+    }
+  } else {
+    code.innerHTML += '<br><span class="cursor"></span>';
+  }
+}
+
+type();
+</script>
+
+</body>
+</html>
